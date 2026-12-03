@@ -116,6 +116,9 @@ func _spawn_popup(
 ) -> BasePop:
 
 	var popup: BasePop = scene.instantiate()
+	# O tempo de vida é lido no _ready do pop-up, então ajusta antes de add_child.
+	if director != null:
+		popup.lifetime *= director.popup_lifetime_scale()
 	add_child(popup)
 
 	popup.set_anchors_preset(Control.PRESET_TOP_LEFT)

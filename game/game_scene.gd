@@ -18,6 +18,7 @@ const RECOVERY_SCENE: PackedScene = preload(
 @onready var sixseven_som: AudioStreamPlayer = $SixSevenSom
 @onready var hud = $HUD
 @onready var tutorial: Tutorial = $Tutorial
+@onready var pause_menu: PauseMenu = $PauseMenu
 
 var consultas_corretas: int = 0
 var tentativas_acumuladas: int = 0
@@ -38,6 +39,12 @@ func _ready() -> void:
 
 	manager_pop.director = director
 	minigame.director = director
+	# Tarefas extras com o tempo da dificuldade escolhida (o fácil dá mais tempo).
+	pet.feed_window *= director.pet_window_scale()
+
+	# Pausa só no fácil.
+	pause_menu.enabled = PlayerData.starting_difficulty == 0
+	pause_menu.resumed.connect(_devolver_foco_ao_sql)
 
 	consultas_corretas = 0
 	tentativas_acumuladas = 0
@@ -151,6 +158,7 @@ func _preparar_desafio() -> void:
 		return
 
 	recovery_challenge.set("modo_teste", false)
+	recovery_challenge.set("escala_tempo", director.aura_time_scale())
 	recovery_challenge.process_mode = Node.PROCESS_MODE_ALWAYS
 
 	recovery_challenge.hide()
@@ -219,13 +227,16 @@ func _on_desafio_finalizado(sucesso: bool) -> void:
 	get_tree().paused = false
 	desafio_em_andamento = false
 
-	# Devolve foco ao SQL
+	_devolver_foco_ao_sql()
+
+	desafio_6_7_terminou.emit(sucesso)
+
+
+func _devolver_foco_ao_sql() -> void:
 	var campo = minigame.get_node_or_null("EntradaJogador")
 
 	if campo != null:
 		campo.call_deferred("grab_focus")
-
-	desafio_6_7_terminou.emit(sucesso)
 
 
 # ==========================================

@@ -90,6 +90,8 @@ const TEXTO_AURA_FALHOU: String = """O tempo acabou antes de a barra encher. No 
 Tente de novo: 6, 7, 6, 7, bem rápido!"""
 const TEXTO_FIM: String = """Agora é para valer: cada acerto dá pontos, as perguntas ficam mais difíceis conforme você joga e, ao perder todas as vidas, o jogo acaba.
 
+No modo fácil dá para [b]pausar[/b]: aperte [b]Esc[/b] ou o botão Pausar no canto de baixo.
+
 Boa sorte!"""
 
 var running: bool = false

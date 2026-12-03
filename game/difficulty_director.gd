@@ -11,9 +11,15 @@ extends Node
 @export var start_levels: Array[float] = [0.0, 0.2, 0.4]
 ## Multiplica o tempo de cada pergunta (fácil, médio, difícil). Fácil e médio dão
 ## mais tempo para pensar na consulta; o difícil é o jogo sem ajuda.
-@export var time_scales: Array[float] = [1.5, 1.5, 1.0]
+@export var time_scales: Array[float] = [2.0, 1.5, 1.0]
 ## Multiplica o intervalo entre pop-ups (fácil, médio, difícil): maior = menos pop-ups.
-@export var popup_interval_scales: Array[float] = [1.5, 1.5, 1.0]
+@export var popup_interval_scales: Array[float] = [2.0, 1.5, 1.0]
+## Multiplica quanto tempo cada pop-up fica na tela antes de sumir e custar uma vida.
+@export var popup_lifetime_scales: Array[float] = [1.6, 1.0, 1.0]
+## Multiplica a janela para levar a carta ao pet depois que ele acorda.
+@export var pet_window_scales: Array[float] = [1.6, 1.0, 1.0]
+## Multiplica o tempo do desafio 6-7 (farmar aura).
+@export var aura_time_scales: Array[float] = [1.5, 1.0, 1.0]
 
 @export_group("SQL")
 @export var min_budget: int = 3
@@ -40,6 +46,18 @@ func _process(delta: float) -> void:
 ## Quanto tempo a mais (ou a menos) cada pergunta tem nesta dificuldade.
 func time_scale() -> float:
 	return _for_difficulty(time_scales)
+
+
+func popup_lifetime_scale() -> float:
+	return _for_difficulty(popup_lifetime_scales)
+
+
+func pet_window_scale() -> float:
+	return _for_difficulty(pet_window_scales)
+
+
+func aura_time_scale() -> float:
+	return _for_difficulty(aura_time_scales)
 
 
 func level() -> float:

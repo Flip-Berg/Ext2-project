@@ -47,6 +47,8 @@ var tempo_total: float = TEMPO_INICIAL
 var tempo_restante: float = TEMPO_INICIAL
 
 var desafio_ativo: bool = false
+## Multiplica o tempo do desafio (definido pela GameScene conforme a dificuldade).
+var escala_tempo: float = 1.0
 var cronometro_iniciado: bool = false
 
 
@@ -195,7 +197,7 @@ func iniciar_desafio(total_queries_corretas: int) -> void:
 	tempo_total = maxf(
 		TEMPO_MINIMO,
 		TEMPO_INICIAL - float(reducoes)
-	)
+	) * escala_tempo
 
 	tempo_restante = tempo_total
 	entradas_corretas = 0
